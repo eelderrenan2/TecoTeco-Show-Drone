@@ -3,7 +3,7 @@ package controledrone;
 import javax.swing.*;
 import java.awt.*;
 
-// TelaControle - Interface grafica com botoes (Swing)
+// TelaControle - Interface grafica com botoes
 // Aqui voce ve o drone se movendo no painel e controla pelos botoes
 public class TelaControle extends JFrame {
     private Drone drone = new Drone();
@@ -26,7 +26,7 @@ public class TelaControle extends JFrame {
         setLayout(new BorderLayout(0,0));
         getContentPane().setBackground(new Color(26,29,35));
 
-        // =====  TOPO - COCKPIT =====
+        // =====  TOPO  ===== APARTIR DAQUI TIVR QUE PEDIR MUITA AJUDA PARA IA MAS CONSEGUI ENTENDER BEM OS CODIGOS
         JPanel hud = new JPanel(new GridLayout(1,4,10,10));
         hud.setBackground(new Color(26,29,35));
         hud.setBorder(BorderFactory.createEmptyBorder(12,12,12,12));
@@ -42,13 +42,13 @@ public class TelaControle extends JFrame {
         hud.add(criarCardHUD(" POSICAO", lblPos));
         add(hud, BorderLayout.NORTH);
 
-        // ===== CENTRO: MAPA =====
+        // ===== CENTRO DO MAPA =====
         painelMapa = new PainelMapa(drone);
         painelMapa.setBackground(new Color(30,34,42));
         painelMapa.setBorder(BorderFactory.createLineBorder(new Color(60,65,80), 2));
         add(painelMapa, BorderLayout.CENTER);
 
-        // ===== DIREITA: PAINEL DE CONTROLE - COCKPIT =====
+        // ===== DIREITA: PAINEL DE CONTROLE =====
         JPanel painelControle = new JPanel(new BorderLayout());
         painelControle.setBackground(new Color(26,29,35));
         painelControle.setBorder(BorderFactory.createEmptyBorder(0,10,10,12));
@@ -154,7 +154,7 @@ public class TelaControle extends JFrame {
         atualizar();
     }
 
-    // Cria um label de HUD branco e grande
+    // Cria um label branco e grande
     private JLabel criarLabelHUD(String titulo, String valor, Color cor) {
         JLabel l = new JLabel(valor, SwingConstants.CENTER);
         l.setForeground(cor);
@@ -162,7 +162,7 @@ public class TelaControle extends JFrame {
         return l;
     }
 
-    // Cria um card escuro pro HUD
+    // Cria um card e
     private JPanel criarCardHUD(String titulo, JLabel valor) {
         JPanel card = new JPanel(new BorderLayout());
         card.setBackground(new Color(35,39,48));
@@ -325,7 +325,7 @@ public class TelaControle extends JFrame {
     }
 
     // Atualiza todos os labels com os dados atuais do drone
-    // Atualiza o HUD com os dados do drone
+    // Atualiza com os dados do drone
     private void atualizar() {
         lblBateria.setText(drone.getBateria() + "%");
         lblAltura.setText(drone.getAltura() + " cm");
