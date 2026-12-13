@@ -52,7 +52,7 @@ public class Drone {
         return "Descendo... Altura: " + altura + "cm";
     }
 
-    // Movimentos no plano - cada um move 20 unidades no mapa
+    // Movimentos no plano - cada um move 20 unidades no mapa === AQUI FOI BEM COMPLICADO ENTENDER
     public String frente() { return mover(0, -20, "Indo para frente"); }
     public String tras() { return mover(0, 20, "Indo para tras"); }
     public String esquerda() { return mover(-20, 0, "Indo para esquerda"); }
